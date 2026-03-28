@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сокольники Принт | Типография у метро</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            yellow: '#FACC15',
+                            dark: '#0a0a0a',
+                            gray: '#1f1f1f'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+            color: transparent;
+        }
+        .clip-slant {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #FACC15;
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.3);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FACC15;
+            border-radius: 4px;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .toast {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-out;
+        }
+        .toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-yellow selection:text-black">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed top-4 right-4 z-50 bg-brand-yellow text-black px-6 py-4 rounded-lg font-bold shadow-2xl flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-xl"></i>
+        <span id="toast-message">Сообщение отправлено!</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-brand-dark/90 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 group">
+                <i class="fa-solid fa-print text-brand-yellow text-3xl group-hover:scale-110 transition-transform"></i>
+                <span class="text-xl font-black tracking-tighter uppercase">Сокольники<br><span class="text-brand-yellow">Принт</span></span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 font-bold text-sm uppercase tracking-wide">
+                <a href="#services" class="hover:text-brand-yellow transition-colors nav-link">Услуги</a>
+                <a href="#benefits" class="hover:text-brand-yellow transition-colors nav-link">Преимущества</a>
+                <a href="#contact" class="hover:text-brand-yellow transition-colors nav-link">Контакты</a>
+            </div>
+
+            <a href="tel:+74951234567" class="hidden md:flex items-center gap-2 bg-brand-yellow text-black px-6 py-2 rounded-full font-black uppercase hover:bg-white transition-colors transform hover:scale-105 btn-call">
+                <i class="fa-solid fa-phone"></i>
+                <span>+7 (495) 123-45-67</span>
+            </a>
+
+            <button class="md:hidden text-white text-2xl btn-mobile-menu" aria-label="Меню">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-gray border-t border-white/10">
+            <a href="#services" class="block py-4 px-6 font-bold border-b border-white/10 hover:bg-white/5 mobile-nav-link">Услуги</a>
+            <a href="#benefits" class="block py-4 px-6 font-bold border-b border-white/10 hover:bg-white/5 mobile-nav-link">Преимущества</a>
+            <a href="#contact" class="block py-4 px-6 font-bold border-b border-white/10 hover:bg-white/5 mobile-nav-link">Контакты</a>
+            <a href="tel:+74951234567" class="block py-4 px-6 font-bold text-brand-yellow hover:bg-white/5 mobile-nav-link">+7 (495) 123-45-67</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-brand-gray/50 to-transparent z-0"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-brand-yellow/10 rounded-full blur-3xl"></div>
+
+        <div class="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="inline-block bg-brand-yellow text-black px-4 py-1 font-black uppercase text-xs tracking-widest mb-2">
+                    Метро Сокольники • 2 минуты
+                </div>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black leading-[0.9] uppercase">
+                    Печатаем <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-yellow to-yellow-200">Быстро.</span><br>
+                    Печатаем <br>
+                    <span class="text-brand-yellow">Ярко.</span>
+                </h1>
+                <p class="text-gray-400 text-lg md:text-xl max-w-md font-medium">
+                    Сокольническая площадь 9. Срочная печать документов, дипломов и визиток. Качество, которое видно сразу.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#contact" class="btn-cta bg-brand-yellow text-black text-center px-8 py-4 rounded-none font-black uppercase tracking-wider hover:bg-white transition-all transform hover:-translate-y-1 shadow-[4px_4px_0px_0px_rgba(255,255,255,0.2)]">
+                        Заказать печать
+                    </a>
+                    <a href="#services" class="btn-services border border-white/30 text-white text-center px-8 py-4 rounded-none font-bold uppercase tracking-wider hover:bg-white/10 transition-all">
+                        Смотреть услуги
+                    </a>
+                </div>
+            </div>
+            
+            <div class="relative hidden md:block">
+                <div class="absolute inset-0 bg-brand-yellow blur-[100px] opacity-20"></div>
+                <img src="https://image.qwenlm.ai/public_source/331f2235-a7b7-4ca0-976b-092102523384/1f5468052-3fac-4682-a1ea-d732511444c5.png" alt="Printer with yellow splash" class="relative z-10 w-full drop-shadow-2xl transform hover:scale-105 transition-transform duration-700">
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-brand-gray relative clip-slant">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black uppercase mb-4">Наши <span class="text-brand-yellow">Услуги</span></h2>
+                <div class="w-24 h-1 bg-brand-yellow mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="service-card group bg-brand-dark p-8 border border-white/5 hover:border-brand-yellow transition-all duration-300 relative overflow-hidden cursor-pointer btn-service" data-service="Печать А4">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fa-solid fa-print text-9xl text-brand-yellow"></i>
+                    </div>
+                    <div class="service-icon w-16 h-16 bg-brand-yellow text-black flex items-center justify-center text-2xl font-bold mb-6 rounded-lg shadow-lg group-hover:shadow-brand-yellow/50 transition-all">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold uppercase mb-2">Печать А4</h3>
+                    <p class="text-gray-400 text-sm mb-4">Ч/Б и цветная печать документов, рефератов, курсовых. Высокое разрешение.</p>
+                    <ul class="text-xs text-gray-500 space-y-1 font-mono">
+                        <li>• от 5 руб/стр</li>
+                        <li>• Мгновенно</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card group bg-brand-dark p-8 border border-white/5 hover:border-brand-yellow transition-all duration-300 relative overflow-hidden cursor-pointer btn-service" data-service="Фото на документы">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fa-solid fa-id-card text-9xl text-brand-yellow"></i>
+                    </div>
+                    <div class="service-icon w-16 h-16 bg-brand-yellow text-black flex items-center justify-center text-2xl font-bold mb-6 rounded-lg shadow-lg group-hover:shadow-brand-yellow/50 transition-all">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold uppercase mb-2">Фото на документы</h3>
+                    <p class="text-gray-400 text-sm mb-4">Срочное фото на паспорт, визы, удостоверения. Ретушь и печать за 5 минут.</p>
+                    <ul class="text-xs text-gray-500 space-y-1 font-mono">
+                        <li>• Все форматы</li>
+                        <li>• Ретушь включена</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card group bg-brand-dark p-8 border border-white/5 hover:border-brand-yellow transition-all duration-300 relative overflow-hidden cursor-pointer btn-service" data-service="Ламинирование">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fa-solid fa-layer-group text-9xl text-brand-yellow"></i>
+                    </div>
+                    <div class="service-icon w-16 h-16 bg-brand-yellow text-black flex items-center justify-center text-2xl font-bold mb-6 rounded-lg shadow-lg group-hover:shadow-brand-yellow/50 transition-all">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold uppercase mb-2">Ламинирование</h3>
+                    <p class="text-gray-400 text-sm mb-4">Защита документов, меню, бейджей. Плотная пленка 80 и 125 мкм.</p>
+                    <ul class="text-xs text-gray-500 space-y-1 font-mono">
+                        <li>• А4, А3, А5</li>
+                        <li>• Глянцевая/Матовая</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card group bg-brand-dark p-8 border border-white/5 hover:border-brand-yellow transition-all duration-300 relative overflow-hidden cursor-pointer btn-service" data-service="ВКР под ключ">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fa-solid fa-graduation-cap text-9xl text-brand-yellow"></i>
+                    </div>
+                    <div class="service-icon w-16 h-16 bg-brand-yellow text-black flex items-center justify-center text-2xl font-bold mb-6 rounded-lg shadow-lg group-hover:shadow-brand-yellow/50 transition-all">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold uppercase mb-2">ВКР под ключ</h3>
+                    <p class="text-gray-400 text-sm mb-4">Печать и оформление дипломных работ по ГОСТ. Твердый переплет.</p>
+                    <ul class="text-xs text-gray-500 space-y-1 font-mono">
+                        <li>• Оформление по ГОСТ</li>
+                        <li>• Твердая обложка</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card group bg-brand-dark p-8 border border-white/5 hover:border-brand-yellow transition-all duration-300 relative overflow-hidden cursor-pointer btn-service" data-service="Брошюровка">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fa-solid fa-book text-9xl text-brand-yellow"></i>
+                    </div>
+                    <div class="service-icon w-16 h-16 bg-brand-yellow text-black flex items-center justify-center text-2xl font-bold mb-6 rounded-lg shadow-lg group-hover:shadow-brand-yellow/50 transition-all">
+                        <i class="fa-solid fa-stapler"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold uppercase mb-2">Брошюровка</h3>
+                    <p class="text-gray-400 text-sm mb-4">Сшивка документов на пружину или скобу. Идеально для презентаций.</p>
+                    <ul class="text-xs text-gray-500 space-y-1 font-mono">
+                        <li>• Пружина металл/пластик</li>
+                        <li>• Скрепка</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card group bg-brand-dark p-8 border border-white/5 hover:border-brand-yellow transition-all duration-300 relative overflow-hidden cursor-pointer btn-service" data-service="Визитки">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fa-solid fa-address-card text-9xl text-brand-yellow"></i>
+                    </div>
+                    <div class="service-icon w-16 h-16 bg-brand-yellow text-black flex items-center justify-center text-2xl font-bold mb-6 rounded-lg shadow-lg group-hover:shadow-brand-yellow/50 transition-all">
+                        <i class="fa-solid fa-id-badge"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold uppercase mb-2">Визитки</h3>
+                    <p class="text-gray-400 text-sm mb-4">Печать визиток на мелованной бумаге или дизайнерском картоне.</p>
+                    <ul class="text-xs text-gray-500 space-y-1 font-mono">
+                        <li>• от 1 часа</li>
+                        <li>• Любая плотность</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-20 bg-brand-yellow text-black">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="p-6 hover:scale-105 transition-transform cursor-pointer">
+                    <i class="fa-solid fa-stopwatch text-5xl mb-4"></i>
+                    <h3 class="text-2xl font-black uppercase mb-2">15 Минут</h3>
+                    <p class="font-bold opacity-80">Среднее время выполнения срочного заказа.</p>
+                </div>
+                <div class="p-6 border-l-0 md:border-l border-r-0 md:border-r border-black/10 hover:scale-105 transition-transform cursor-pointer">
+                    <i class="fa-solid fa-location-dot text-5xl mb-4"></i>
+                    <h3 class="text-2xl font-black uppercase mb-2">У Метро</h3>
+                    <p class="font-bold opacity-80">2 минуты пешком от выхода из метро Сокольники.</p>
+                </div>
+                <div class="p-6 hover:scale-105 transition-transform cursor-pointer">
+                    <i class="fa-solid fa-ruble-sign text-5xl mb-4"></i>
+                    <h3 class="text-2xl font-black uppercase mb-2">Честные Цены</h3>
+                    <p class="font-bold opacity-80">Никаких скрытых наценок. Цена озвучивается сразу.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Form Section -->
+    <section id="contact" class="py-24 bg-brand-dark relative">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                
+                <!-- Form -->
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-black uppercase mb-2">Оставить <span class="text-brand-yellow">Заявку</span></h2>
+                    <p class="text-gray-400 mb-8">Заполните форму, и мы перезвоним вам в течение 5 минут для уточнения деталей заказа.</p>
+                    
+                    <form id="contact-form" class="space-y-4" novalidate>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase text-gray-500">Ваше имя</label>
+                                <input type="text" id="name" class="input-field w-full bg-brand-gray border border-white/10 p-4 text-white rounded focus:border-brand-yellow transition-colors" placeholder="Иван" required>
+                                <span class="text-red-500 text-xs hidden" id="name-error">Введите имя</span>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase text-gray-500">Телефон</label>
+                                <input type="tel" id="phone" class="input-field w-full bg-brand-gray border border-white/10 p-4 text-white rounded focus:border-brand-yellow transition-colors" placeholder="+7 (999) ..." required>
+                                <span class="text-red-500 text-xs hidden" id="phone-error">Введите телефон</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase text-gray-500">Выберите услугу</label>
+                            <select id="service" class="input-field w-full bg-brand-gray border border-white/10 p-4 text-white rounded focus:border-brand-yellow transition-colors appearance-none cursor-pointer">
+                                <option value="">-- Выберите услугу --</option>
+                                <option>Печать А4 (Ч/Б)</option>
+                                <option>Печать А4 (Цветная)</option>
+                                <option>Фото на документы</option>
+                                <option>Ламинирование</option>
+                                <option>Дипломная работа (ВКР)</option>
+                                <option>Брошюровка</option>
+                                <option>Визитки</option>
+                                <option>Другое</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase text-gray-500">Комментарий к заказу</label>
+                            <textarea id="comment" rows="4" class="input-field w-full bg-brand-gray border border-white/10 p-4 text-white rounded focus:border-brand-yellow transition-colors" placeholder="Тираж, сроки, особые пожелания..."></textarea>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="w-full bg-brand-yellow text-black font-black uppercase text-lg py-4 rounded hover:bg-white transition-colors shadow-[0_0_20px_rgba(250,204,21,0.4)]">
+                            Отправить заказ
+                        </button>
+                        <p class="text-xs text-gray-600 text-center mt-4">Нажимая кнопку, вы соглашаетесь с политикой обработки данных</p>
+                    </form>
+                </div>
+
+                <!-- Map & Info -->
+                <div class="flex flex-col justify-center space-y-8">
+                    <div class="bg-brand-gray p-8 border border-white/5 rounded-xl">
+                        <h3 class="text-2xl font-bold uppercase mb-6 text-brand-yellow">Контакты</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-brand-yellow shrink-0">
+                                    <i class="fa-solid fa-location-arrow"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Адрес:</p>
+                                    <a href="https://yandex.ru/maps/?text=Сокольническая+площадь+9+Москва" target="_blank" class="text-gray-400 hover:text-brand-yellow transition-colors flex items-center gap-2">
+                                        Москва, Сокольническая площадь 9
+                                        <i class="fa-solid fa-external-link-alt text-xs"></i>
+                                    </a>
+                                    <p class="text-xs text-brand-yellow mt-1">м. Сокольники, 2 мин пешком</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-brand-yellow shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Телефон:</p>
+                                    <a href="tel:+74951234567" class="text-gray-400 hover:text-brand-yellow transition-colors btn-call">+7 (495) 123-45-67</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-brand-yellow shrink-0">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Режим работы:</p>
+                                    <p class="text-gray-400">Пн-Пт: 09:00 - 21:00</p>
+                                    <p class="text-gray-400">Сб-Вс: 10:00 - 20:00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Placeholder -->
+                    <a href="https://yandex.ru/maps/?text=Сокольническая+площадь+9+Москва" target="_blank" class="w-full h-64 bg-gray-800 rounded-xl overflow-hidden relative border border-white/10 group block">
+                        <div class="absolute inset-0 flex items-center justify-center bg-gray-900/50 backdrop-blur-sm group-hover:bg-gray-900/30 transition-colors">
+                            <div class="text-center">
+                                <i class="fa-solid fa-map-location-dot text-4xl text-brand-yellow mb-2"></i>
+                                <p class="font-bold">Открыть карту</p>
+                                <p class="text-xs text-gray-400">Сокольническая пл. 9</p>
+                            </div>
+                        </div>
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-full">
+                            <i class="fa-solid fa-location-dot text-5xl text-brand-yellow drop-shadow-lg"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-white/10">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-gray-500 text-sm text-center md:text-left">
+                <p>&copy; 2026 Сокольники Принт. Все права защищены.</p>
+                <p class="mt-1"><i class="fa-solid fa-location-dot text-brand-yellow mr-1"></i> Москва, Сокольническая площадь 9</p>
+            </div>
+            <div class="flex gap-4">
+                <a href="https://t.me/" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-brand-yellow hover:text-black transition-all btn-social" aria-label="Telegram">
+                    <i class="fa-brands fa-telegram"></i>
+                </a>
+                <a href="https://vk.com/" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-brand-yellow hover:text-black transition-all btn-social" aria-label="VK">
+                    <i class="fa-brands fa-vk"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const mobileMenuBtn = document.querySelector('.btn-mobile-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const serviceCards = document.querySelectorAll('.btn-service');
+        const contactForm = document.getElementById('contact-form');
+        const serviceSelect = document.getElementById('service');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        const submitBtn = document.getElementById('submit-btn');
+
+        // Show Toast Notification
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+
+        // Close Mobile Menu on Link Click
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-xmark');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Smooth Scroll for Navigation
+        [...navLinks, ...mobileNavLinks].forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Service Card Click - Scroll to Form and Pre-select Service
+        serviceCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const serviceName = card.getAttribute('data-service');
+                serviceSelect.value = serviceName;
+                document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+                showToast(`Выбрана услуга: ${serviceName}`);
+            });
+        });
+
+        // CTA Buttons
+        document.querySelectorAll('.btn-cta').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        document.querySelectorAll('.btn-services').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelector('#services').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Phone Call Buttons
+        document.querySelectorAll('.btn-call').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                showToast('Звонок инициирован...');
+            });
+        });
+
+        // Form Validation and Submission
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name');
+            const phone = document.getElementById('phone');
+            const comment = document.getElementById('comment');
+            
+            let isValid = true;
+
+            // Validate Name
+            if (name.value.trim().length < 2) {
+                document.getElementById('name-error').classList.remove('hidden');
+                name.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                document.getElementById('name-error').classList.add('hidden');
+                name.classList.remove('border-red-500');
+            }
+
+            // Validate Phone
+            const phoneRegex = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
+            if (!phoneRegex.test(phone.value.replace(/\s/g, ''))) {
+                document.getElementById('phone-error').classList.remove('hidden');
+                phone.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                document.getElementById('phone-error').classList.add('hidden');
+                phone.classList.remove('border-red-500');
+            }
+
+            if (isValid) {
+                // Simulate form submission
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Отправка...';
+                
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Отправить заказ';
+                    contactForm.reset();
+                    showToast('✅ Заявка успешно отправлена! Мы скоро свяжемся с вами.');
+                }, 1500);
+            }
+        });
+
+        // Remove error on input
+        document.getElementById('name').addEventListener('input', function() {
+            document.getElementById('name-error').classList.add('hidden');
+            this.classList.remove('border-red-500');
+        });
+
+        document.getElementById('phone').addEventListener('input', function() {
+            document.getElementById('phone-error').classList.add('hidden');
+            this.classList.remove('border-red-500');
+        });
+
+        // Social Media Buttons
+        document.querySelectorAll('.btn-social').forEach(btn => {
+            btn.addEventListener('click', () => {
+                showToast('Переход в социальную сеть...');
+            });
+        });
+
+        // Header Logo Click - Scroll to Top
+        document.querySelector('nav .flex.items-center.gap-2.group').addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
+
